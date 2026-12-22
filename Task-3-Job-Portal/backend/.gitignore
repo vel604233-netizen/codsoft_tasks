@@ -31,3 +31,16 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Database files
+/data/
+*.mv.db
+*.trace.db
+
+# Uploaded user files
+/uploads/
