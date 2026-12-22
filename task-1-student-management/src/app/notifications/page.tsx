@@ -1,0 +1,11 @@
+import { prisma } from "@/lib/prisma";
+import { requireRole } from "@/lib/auth";
+import { DashboardLayout } from "../dashboard-layout";
+import { markAllNotificationsRead, markNotificationRead } from "../actions";
+
+export const instant = false;
+export default async function NotificationsPage() {
+  const context = await requireRole("ADMIN", "FACULTY");
+  const notifications = await prisma.notification.findMany({ where: { recipientId: context.user.id }, orderBy: { createdAt: "desc" } });
+  return <DashboardLayout title="Notifications" roles={["ADMIN", "FACULTY"]}><div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-slate-300 pb-4"><div><div className="text-xs uppercase tracking-wide text-slate-500">{context.role === "ADMIN" ? "Administration" : "Faculty"} · Notification centre</div><h2 className="mt-1 text-xl font-semibold">Notification history</h2><p className="mt-1 text-sm text-slate-600">{notifications.filter(item => !item.readAt).length} unread notices</p></div><form action={markAllNotificationsRead}><button className="border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#315B85]">Mark all as read</button></form></div><div className="border border-slate-200 bg-white">{notifications.map(item => <article key={item.id} className={`flex gap-3 border-b border-slate-100 px-4 py-3 last:border-0 ${item.readAt ? "" : "border-l-2 border-l-[#315B85] bg-slate-50"}`}><div className="min-w-0 flex-1"><div className="flex items-center justify-between gap-3"><span className="text-[10px] font-semibold uppercase tracking-wide text-[#315B85]">{item.category}</span><time className="text-[10px] text-slate-500">{item.createdAt.toLocaleString()}</time></div><h3 className="mt-1 text-sm font-semibold">{item.title}</h3><p className="mt-1 text-sm text-slate-600">{item.message}</p>{item.href && <a href={item.href} className="mt-1 inline-block text-xs font-semibold text-[#315B85]">Open related record</a>}</div>{!item.readAt && <form action={markNotificationRead.bind(null, item.id)}><button className="border border-slate-300 px-2 py-1 text-[10px] text-slate-600">Mark read</button></form>}</article>)}{!notifications.length && <p className="px-4 py-10 text-sm text-slate-500">No notifications have been sent to this account.</p>}</div></DashboardLayout>;
+}

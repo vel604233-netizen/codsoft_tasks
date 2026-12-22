@@ -1,0 +1,13 @@
+import Link from "next/link";
+import { prisma } from "@/lib/prisma";
+import { DashboardLayout } from "../dashboard-layout";
+import { updateInstitutionSettings } from "../actions";
+
+export const instant = false;
+export default async function SettingsPage() {
+  const [institution, activeYear] = await Promise.all([
+    prisma.institutionSetting.findUnique({ where: { key: "institutionName" } }),
+    prisma.academicYear.findFirst({ where: { active: true }, include: { semesters: { where: { active: true } } } }),
+  ]);
+  return <DashboardLayout title="Settings" roles={["ADMIN"]}><div className="mb-4 border-b border-slate-300 pb-4"><div className="text-xs uppercase tracking-wide text-slate-500">Institution administration</div><h2 className="mt-1 text-xl font-semibold">Portal configuration</h2></div><div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]"><section className="h-fit border border-slate-200 bg-white"><div className="border-b border-slate-200 px-4 py-3 text-sm font-semibold">Institution identity</div><form action={updateInstitutionSettings} className="max-w-2xl space-y-4 p-4"><label className="block text-xs font-semibold text-slate-700">Institution display name<input name="institutionName" required minLength={2} maxLength={100} defaultValue={institution?.value ?? "EduManage Campus Portal"} className="mt-1 h-10 w-full border border-slate-300 px-3 text-sm focus:outline-2 focus:outline-[#315B85]"/></label><p className="text-xs leading-5 text-slate-500">This name appears in the portal header. Manage active academic years and semesters in Academic Structure.</p><button className="bg-[#183153] px-4 py-2.5 text-sm font-medium text-white">Save institution identity</button></form></section><aside className="h-fit border border-slate-200 bg-white"><div className="border-b border-slate-200 px-4 py-3 text-sm font-semibold">Current portal context</div><dl className="divide-y divide-slate-100"><div className="flex justify-between px-4 py-3 text-sm"><dt className="text-slate-500">Academic year</dt><dd className="font-medium">{activeYear?.label ?? "Not configured"}</dd></div><div className="flex justify-between px-4 py-3 text-sm"><dt className="text-slate-500">Semester</dt><dd className="font-medium">{activeYear?.semesters[0]?.name ?? "Not configured"}</dd></div></dl><Link href="/academics" className="block border-t border-slate-200 px-4 py-3 text-xs font-semibold text-[#315B85]">Open academic structure</Link><p className="border-t border-slate-200 px-4 py-3 text-xs leading-5 text-slate-500"><strong>Demo mode:</strong> The role switcher is demonstration-only and does not authenticate real institutional users.</p></aside></div></DashboardLayout>;
+}

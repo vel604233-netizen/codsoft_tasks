@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root { --background: #F5F7FA; --foreground: #202B3C; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: Inter, "Segoe UI", Arial, sans-serif; font-size: 14px; }
+button, input, select, textarea { font: inherit; }
+button, a, select, input, textarea { outline-color: #315B85; }
+::selection { background: #d7e3ef; color: #183153; }
+table { font-variant-numeric: tabular-nums; }
+.rounded-xl { border-radius: 5px !important; }
+.rounded-lg { border-radius: 3px !important; }
+.rounded-md { border-radius: 2px !important; }
+.shadow-sm { box-shadow: 0 1px 2px rgb(16 24 40 / 5%) !important; }
+.bg-blue-600 { background-color: #183153 !important; }
+.hover\:bg-blue-700:hover { background-color: #24466d !important; }
+.text-blue-600, .text-blue-700 { color: #315B85 !important; }
+.bg-blue-50 { background-color: #edf2f7 !important; }
+.bg-violet-50 { background-color: #f0f2f5 !important; }
+.text-violet-600, .text-violet-700 { color: #52657b !important; }
+.bg-amber-50 { background-color: #faf6ed !important; }
+.text-amber-600 { color: #8a641f !important; }
+:focus-visible { outline: 2px solid #315B85; outline-offset: 2px; }
+@media print {
+  body { background: white; }
+  aside, header, button, a { display: none !important; }
+  main { padding: 0 !important; }
+}
