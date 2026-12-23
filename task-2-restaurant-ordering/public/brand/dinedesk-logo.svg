@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 185" role="img" aria-labelledby="title">
+  <title id="title">DineDesk — Order • Dine • Enjoy</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M61 20h89c42 0 69 31 69 73s-27 73-69 73H61z" fill="#123B2D"/>
+    <path d="M108 42v102h37c31 0 50-20 50-51s-19-51-50-51z" fill="#F7F3E9"/>
+    <path d="M123 109c20-32 47-46 82-42-19 20-44 31-82 42z" fill="#F7F3E9" stroke="#C49A4A" stroke-width="5"/>
+    <path d="M125 109c17-39 32-58 48-58s31 19 48 58z" fill="#C49A4A"/>
+    <circle cx="173" cy="45" r="7" fill="#C49A4A"/>
+    <path d="M216 34c12-20 26-29 44-30-2 20-12 35-32 45zM218 43c-17-14-34-16-50-5 12 17 29 23 50 17" fill="#6C8C45" stroke="#6C8C45" stroke-width="2"/>
+  </g>
+  <text x="270" y="101" fill="#123B2D" font-family="Georgia, 'Times New Roman', serif" font-size="70" font-weight="700" letter-spacing="-3">DineDesk</text>
+  <path d="M272 145h50M630 145h50" stroke="#C49A4A" stroke-width="2"/>
+  <text x="345" y="153" fill="#C49A4A" font-family="Arial, sans-serif" font-size="22" letter-spacing="7">Order • Dine • Enjoy</text>
+</svg>
